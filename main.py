@@ -13,6 +13,7 @@ from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from scanner.gecko import fetch_new_pools, enrich_from_dexscreener, SUPPORTED_CHAINS
 from scanner.screener import filter_worthy
 from scanner.db import init_db, upsert_token, get_tokens, get_stats, toggle_flag
+from scanner.notifier import notify_hot_token, notify_batch_summary
 
 BASE_DIR = os.path.dirname(__file__)
 SCAN_INTERVAL = 120  # seconds
@@ -33,11 +34,19 @@ async def scan_all_chains():
             # Enrich with DexScreener (only top ones to save time)
             top = worthy[:10]
             enriched = await enrich_from_dexscreener(top)
-            # Save to DB
+            # Save to DB and notify hot tokens
+            hot_count = 0
             for pool in enriched:
                 pool["risk_score"], pool["risk_label"] = _re_score(pool)
                 await upsert_token(pool)
-            print(f"[Scanner] {chain}: found {len(pools)} pools, saved {len(enriched)}")
+                # Notify if score >= 70
+                if pool["risk_score"] >= 70:
+                    await notify_hot_token(pool)
+                    hot_count += 1
+            print(f"[Scanner] {chain}: found {len(pools)} pools, saved {len(enriched)}, hot: {hot_count}")
+            # Optional summary for chains with hot tokens
+            if hot_count > 0:
+                await notify_batch_summary(len(enriched), hot_count, chain)
         except Exception as e:
             print(f"[Scanner] Error scanning {chain}: {e}")
         await asyncio.sleep(1)  # Be nice to APIs
