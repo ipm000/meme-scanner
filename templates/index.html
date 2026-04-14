@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Meme Coin Scanner</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>🔥 Meme Coin Scanner</h1>
+        <p class="subtitle">Real-time new token discovery across chains</p>
+        <div class="stats-bar">
+            <span class="stat">☀️ Solana: <b id="stat-solana">{{ stats.solana }}</b></span>
+            <span class="stat">🔵 Base: <b id="stat-base">{{ stats.base }}</b></span>
+            <span class="stat">💎 ETH: <b id="stat-ethereum">{{ stats.ethereum }}</b></span>
+            <span class="stat">🟡 BSC: <b id="stat-bsc">{{ stats.bsc }}</b></span>
+            <span class="stat total">📊 Total: <b id="stat-total">{{ stats.total }}</b></span>
+        </div>
+    </header>
+
+    <div class="controls">
+        <div class="filter-group">
+            <label>Chain:</label>
+            <select id="chainFilter">
+                <option value="">All Chains</option>
+                <option value="solana">☀️ Solana</option>
+                <option value="base">🔵 Base</option>
+                <option value="ethereum">💎 Ethereum</option>
+                <option value="bsc">🟡 BSC</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>Sort:</label>
+            <select id="sortBy">
+                <option value="discovered_at">🕐 Newest</option>
+                <option value="risk_score">🔥 Score</option>
+                <option value="volume_h1">📈 Volume H1</option>
+                <option value="buys_h1">🟢 Buy Pressure</option>
+                <option value="liquidity_usd">💰 Liquidity</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label>
+                <input type="checkbox" id="flaggedOnly"> ⭐ Flagged only
+            </label>
+        </div>
+        <button onclick="manualScan()" class="scan-btn">🔄 Scan Now</button>
+        <span id="scan-status"></span>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="tokenTable">
+            <thead>
+                <tr>
+                    <th>Score</th>
+                    <th>Chain</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Vol H1</th>
+                    <th>Buys/Sells H1</th>
+                    <th>Liquidity</th>
+                    <th>Δ 1H</th>
+                    <th>Links</th>
+                    <th>Found</th>
+                    <th>⭐</th>
+                </tr>
+            </thead>
+            <tbody id="tokenBody">
+                <tr><td colspan="11" class="loading">Scanning chains... first results in ~10s</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
