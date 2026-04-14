@@ -1,9 +1,10 @@
 """Telegram notification module for Meme Coin Scanner."""
+import os
 import httpx
 import asyncio
 
-BOT_TOKEN = "8658408861:AAHTY5ZGNFSmKbwJrwj88YTAFg7AEekrQaw"
-CHAT_ID = "8061695591"
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "8061695591")
 API_URL = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
 
 # Track already-notified pool addresses to avoid duplicates
